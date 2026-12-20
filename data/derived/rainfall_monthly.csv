@@ -1,0 +1,13 @@
+month,normal_rainfall_mm,share_of_year_pct,cumulative_mm,cumulative_pct
+January,12,1.1,12,1.1
+February,7,0.6,19,1.7
+March,7,0.6,26,2.4
+April,3,0.3,29,2.7
+May,10,0.9,39,3.6
+June,112,10.3,151,13.9
+July,339,31.1,490,45.0
+August,356,32.7,846,77.6
+September,192,17.6,1038,95.2
+October,34,3.1,1072,98.3
+November,8,0.7,1080,99.1
+December,10,0.9,1090,100.0

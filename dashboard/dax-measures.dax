@@ -1,0 +1,74 @@
+// Bhopal Water Analytics — DAX measures (Module 6)
+// Power BI mein Modeling > New measure se ek-ek karke paste karo.
+// Table naam data-model.md wale hain.
+
+Total Supply MLD =
+SUM ( SupplySources[supply_mld] )
+
+Capacity MLD =
+CALCULATE (
+    SUM ( DemandCapacity[value_mld] ),
+    DemandCapacity[metric] = "Installed supply capacity"
+)
+
+Peak Demand MLD =
+CALCULATE (
+    SUM ( DemandCapacity[value_mld] ),
+    DemandCapacity[metric] = "Peak daily demand"
+)
+
+Average Consumption MLD =
+CALCULATE (
+    SUM ( DemandCapacity[value_mld] ),
+    DemandCapacity[metric] = "Average daily consumption"
+)
+
+Demand 2030 MLD =
+// BMC projection hai, measured figure nahi
+CALCULATE (
+    SUM ( DemandCapacity[value_mld] ),
+    DemandCapacity[metric] = "Projected demand 2030"
+)
+
+Headroom At Peak MLD =
+[Capacity MLD] - [Peak Demand MLD]
+
+Gap 2030 Vs Capacity MLD =
+[Demand 2030 MLD] - [Capacity MLD]
+
+Peak Pct Of Capacity =
+DIVIDE ( [Peak Demand MLD], [Capacity MLD] )
+
+Annual Rainfall Normal Mm =
+SUM ( RainfallNormal[normal_rainfall_mm] )
+
+Monsoon Rainfall Mm =
+CALCULATE (
+    SUM ( RainfallNormal[normal_rainfall_mm] ),
+    RainfallNormal[month] IN { "June", "July", "August", "September" }
+)
+
+Monsoon Share Pct =
+DIVIDE ( [Monsoon Rainfall Mm], [Annual Rainfall Normal Mm] )
+
+Upper Lake Level Ft =
+CALCULATE (
+    SUM ( LakeLevels[value] ),
+    LakeLevels[water_body] = "Upper Lake",
+    LakeLevels[metric] = "Reported level 2026"
+)
+
+Upper Lake FTL Ft =
+CALCULATE (
+    SUM ( LakeLevels[value] ),
+    LakeLevels[water_body] = "Upper Lake",
+    LakeLevels[metric] = "Full Tank Level"
+)
+
+Shortage Risk =
+// Peak capacity ke 90% se upar aur 2030 gap positive -> Moderate (amber)
+IF (
+    [Peak Pct Of Capacity] > 0.9 && [Gap 2030 Vs Capacity MLD] > 0,
+    "Moderate",
+    "Low"
+)

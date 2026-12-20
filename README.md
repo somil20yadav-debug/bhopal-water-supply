@@ -5,21 +5,22 @@ water supply keeping up?
 
 This project answers that with public data only — IMD Bhopal rainfall,
 Madhya Pradesh Water Resources Department lake levels, and Bhopal Municipal
-Corporation / PHED supply figures — building toward SQL analysis, an Excel
-workbook and a Power BI dashboard. Every data row will carry its source name
+Corporation / PHED supply figures — with SQL analysis, Pandas EDA, an Excel
+workbook script and a Power BI dashboard model (assembly pending). Every data row will carry its source name
 and URL; numbers that cannot be verified will not be in the data.
 
 ## Status
 
 - [x] Dashboard design locked (20 Dec 2026) — see `docs/dashboard-lock.md`
 - [x] Module 1 — Data collection (rainfall, lake levels, water supply) — pushed 20 Dec 2026
-- [ ] Module 2 — Cleaning + SQLite
-- [ ] Module 3 — SQL queries (seasonal rainfall, lake response, zone supply)
-- [ ] Module 4 — Pandas EDA
-- [ ] Module 5 — Excel workbook
-- [ ] Module 6 — Dashboard (Power BI + screenshots)
-- [ ] Module 7 — Insights + shortage/risk analysis
-- [ ] Module 8 — Resume bullets + viva prep
+- [x] Module 2 — Cleaning + SQLite (`src/build_db.py`, `sql/schema.sql`)
+- [x] Module 3 — SQL queries, 10 questions (`sql/queries.sql`, results in `docs/sql-results.md`)
+- [x] Module 4 — Pandas EDA (`src/eda.py`, derived CSVs, `docs/eda-insights.md`)
+- [x] Module 5 — Excel workbook script (`src/build_excel.py`, `docs/excel-guide.md`)
+- [x] Module 6 — Dashboard data model + DAX + build guide (`dashboard/`)
+- [ ] Power BI dashboard assembly — **pending**, laptop sitting with the locked design; screenshots after that
+- [x] Module 7 — Insights + shortage/risk analysis (`docs/insights.md`)
+- [x] Module 8 — Resume bullets + viva prep (`docs/resume-bullets.md`, `docs/viva-qa.md`)
 
 ## Dashboard (locked design)
 
