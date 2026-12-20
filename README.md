@@ -12,7 +12,7 @@ and URL; numbers that cannot be verified will not be in the data.
 ## Status
 
 - [x] Dashboard design locked (20 Dec 2026) — see `docs/dashboard-lock.md`
-- [ ] Module 1 — Data collection (rainfall, lake levels, water supply)
+- [x] Module 1 — Data collection (rainfall, lake levels, water supply) — pushed 20 Dec 2026
 - [ ] Module 2 — Cleaning + SQLite
 - [ ] Module 3 — SQL queries (seasonal rainfall, lake response, zone supply)
 - [ ] Module 4 — Pandas EDA
@@ -36,9 +36,22 @@ with a scheduled refresh and a visible "last refreshed" date.
 - MP Water Resources Department — Upper/Lower Lake, Kolar, Kerwa levels
 - Bhopal Municipal Corporation / PHED — supply by source and zone
 
+## Early signals (Module 1 data)
+
+- Four surface sources supply about **475 MLD**: Upper Lake 115, Kolar 170,
+  Narmada 170, Kerwa 20. Installed capacity is 514 MLD.
+- Average consumption is about 440 MLD and summer peak demand about
+  **470 MLD**; BMC projects **541 MLD needed by 2030** (a projection, not a
+  measured figure). AMRUT-2.0 expansion would take capacity to 575 MLD.
+- Normal annual rainfall is about **1,090 mm**, with roughly 92% falling in
+  the June–September monsoon (IMD 1951–2000 district normals).
+- Upper Lake Full Tank Level is 1,666.8 ft against a historic minimum of
+  1,652 ft; a reported 2026 level of 1,659.55 ft left about 15% of the city
+  on alternate-day supply.
+
 ## Honest limits
 
-- No data is published in this repo yet; Module 1 adds it with per-row
-  source URLs. Nothing here is estimated or invented.
+- Every data row carries its source name and URL. The 2030 figure is a BMC
+  projection and is labelled as such; nothing is invented.
 - Zone-wise supply and per-capita figures depend on what BMC/PHED publish;
   gaps will be stated, not filled with guesses.
